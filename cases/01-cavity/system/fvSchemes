@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 时间导数项 ∂/∂t
+ddtSchemes
+{
+    default         Euler;              // 一阶隐式欧拉（稳、教学够用）；二阶用 backward
+}
+
+// 梯度项 ∇
+gradSchemes
+{
+    default         Gauss linear;       // 高斯定理 + 面值线性插值（二阶中心）
+    grad(p)         Gauss linear;
+}
+
+// 对流项 ∇·(φ ...) —— 对精度和稳定性影响最大的一项
+divSchemes
+{
+    default         none;               // 强制显式列出每一项，避免误用默认格式
+    div(phi,U)      Gauss linear;       // 中心差分（二阶）；网格好、Co 小时可用
+                                        // 不稳定时改 Gauss upwind（一阶，耗散大）
+}
+
+// 扩散项 ∇·(Γ∇ ...)
+laplacianSchemes
+{
+    default         Gauss linear orthogonal;  // 本例为正交网格；一般网格用 corrected
+}
+
+// 面插值（单元中心值 → 面值）
+interpolationSchemes
+{
+    default         linear;
+}
+
+// 面法向梯度（拉普拉斯项内部使用）
+snGradSchemes
+{
+    default         orthogonal;         // 一般网格用 corrected（带非正交修正）
+}
+
+// ************************************************************************* //

@@ -1,0 +1,31 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 两相定义：名字须与 alpha.<相名> 场文件对应
+phases          (water air);
+
+water
+{
+    transportModel  Newtonian;
+    nu              1e-06;      // 水的运动黏度 m²/s
+    rho             1000;       // 水的密度 kg/m³
+}
+
+air
+{
+    transportModel  Newtonian;
+    nu              1.48e-05;   // 空气运动黏度
+    rho             1;          // 空气密度
+}
+
+// 表面张力系数 N/m（水-空气界面）
+sigma           0.07;
+
+// ************************************************************************* //

@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    p
+    {
+        solver          GAMG;           // 几何代数多重网格：大网格压力方程首选
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0.1;
+    }
+
+    "(U|k|epsilon)"                     // 正则表达式：三个量共用一套设置
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-05;
+        relTol          0.1;
+    }
+}
+
+SIMPLE
+{
+    nNonOrthogonalCorrectors 0;         // blockMesh 正交网格无需修正
+    consistent      yes;                // SIMPLEC 变体：允许更大的松弛因子，收敛更快
+
+    residualControl                     // 三个量残差都低于 1e-4 时自动停止迭代
+    {
+        p               1e-4;
+        U               1e-4;
+        "(k|epsilon)"   1e-4;
+    }
+}
+
+// 欠松弛因子：值越小越稳、收敛越慢
+// consistent=yes（SIMPLEC）时 U 可取 0.9；标准 SIMPLE 常用 p 0.3 / U 0.7
+relaxationFactors
+{
+    equations
+    {
+        U               0.9;
+        "(k|epsilon)"   0.7;
+    }
+}
+
+// ************************************************************************* //

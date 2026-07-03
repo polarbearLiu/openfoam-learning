@@ -1,0 +1,6 @@
+#!/bin/sh
+# 清理结果（保留 0.orig 模板）
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}"/bin/tools/CleanFunctions
+
+cleanCase0      # cleanCase + 删除由 0.orig 生成的 0 目录

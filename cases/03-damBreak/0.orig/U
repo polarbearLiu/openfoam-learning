@@ -1,0 +1,46 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);    // 初始静止，重力驱动水柱坍塌
+
+boundaryField
+{
+    leftWall
+    {
+        type            noSlip;
+    }
+
+    rightWall
+    {
+        type            noSlip;
+    }
+
+    lowerWall
+    {
+        type            noSlip;
+    }
+
+    atmosphere
+    {
+        // 顶部开放边界的标准组合：
+        // 速度用 pressureInletOutletVelocity（由压力驱动，回流方向取法向）
+        type            pressureInletOutletVelocity;
+        value           uniform (0 0 0);
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

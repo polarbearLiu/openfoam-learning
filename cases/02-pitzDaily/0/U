@@ -1,0 +1,46 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (10 0 0);   // 入口 10 m/s，Re = 10*0.02/1e-5 = 2e4（湍流）
+    }
+
+    outlet
+    {
+        type            inletOutlet;        // 防回流：流出时 zeroGradient，回流时用 inletValue
+        inletValue      uniform (0 0 0);
+        value           uniform (0 0 0);
+    }
+
+    upperWall
+    {
+        type            noSlip;
+    }
+
+    lowerWall
+    {
+        type            noSlip;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

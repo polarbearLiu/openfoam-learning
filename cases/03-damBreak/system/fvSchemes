@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         Euler;      // 一阶隐式；要更高时间精度可用 CrankNicolson 0.9
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    // 相分数对流：vanLeer 是有界 TVD 格式，保证 alpha 不越出 [0,1]
+    div(phi,alpha)  Gauss vanLeer;
+    // 界面压缩项（MULES 人工压缩通量，保持界面锐利）
+    div(phirb,alpha) Gauss linear;
+
+    // 动量对流：limitedLinearV 对矢量做限制的二阶格式，两相流常用
+    div(rhoPhi,U)   Gauss limitedLinearV 1;
+
+    div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+// ************************************************************************* //

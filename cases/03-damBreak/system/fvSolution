@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    // 相分数方程：MULES 有界求解
+    "alpha.water.*"
+    {
+        nAlphaCorr      2;      // alpha 方程修正次数
+        nAlphaSubCycles 1;      // 子循环数（时间步大时可 >1）
+        cAlpha          1;      // 界面压缩系数：0=不压缩（界面糊），1=标准，>1 更锐但易失真
+
+        MULESCorr       yes;    // 半隐式 MULES（允许更大时间步）
+        nLimiterIter    3;
+
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-08;
+        relTol          0;
+    }
+
+    "pcorr.*"                   // 网格变化时的压力修正（静网格也需给定）
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-05;
+        relTol          0;
+    }
+
+    p_rgh
+    {
+        solver          PCG;
+        preconditioner  DIC;
+        tolerance       1e-07;
+        relTol          0.05;
+    }
+
+    p_rghFinal                  // 每步最后一次修正：更严格
+    {
+        $p_rgh;
+        relTol          0;
+    }
+
+    "(U|UFinal)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-06;
+        relTol          0;
+    }
+}
+
+PIMPLE
+{
+    momentumPredictor   no;     // 低速两相流可关闭动量预测，更稳
+    nOuterCorrectors    1;      // 1 = 退化为 PISO 模式
+    nCorrectors         3;      // 压力修正次数（两相流建议 3）
+    nNonOrthogonalCorrectors 0;
+}
+
+// ************************************************************************* //

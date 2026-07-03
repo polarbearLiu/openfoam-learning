@@ -1,0 +1,58 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSchemes;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+ddtSchemes
+{
+    default         steadyState;    // 稳态：时间导数为零（SIMPLE 必须）
+}
+
+gradSchemes
+{
+    default         Gauss linear;
+}
+
+divSchemes
+{
+    default         none;
+
+    // 动量对流：二阶迎风（用 U 的梯度做线性重构），精度/稳定性折中好
+    div(phi,U)      bounded Gauss linearUpwind grad(U);
+    // bounded 前缀：稳态未收敛阶段扣除虚假的 div(phi) 贡献，增强收敛性
+
+    // 湍流量对流：一阶迎风即可（湍流量本身模型误差大，稳定优先）
+    div(phi,k)      bounded Gauss upwind;
+    div(phi,epsilon) bounded Gauss upwind;
+
+    // 有效应力项（湍流模型要求的固定写法）
+    div((nuEff*dev2(T(grad(U))))) Gauss linear;
+}
+
+laplacianSchemes
+{
+    default         Gauss linear corrected;   // corrected = 带非正交修正（通用安全）
+}
+
+interpolationSchemes
+{
+    default         linear;
+}
+
+snGradSchemes
+{
+    default         corrected;
+}
+
+// 壁面距离计算方法（k-omega SST 等需要；kEpsilon+壁面函数也无妨）
+wallDist
+{
+    method          meshWave;
+}
+
+// ************************************************************************* //

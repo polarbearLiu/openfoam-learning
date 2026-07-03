@@ -1,0 +1,43 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;   // 速度是矢量场（存储在单元中心）
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 量纲 [kg m s K mol A cd]：速度 = m/s → 长度指数 1，时间指数 -1
+dimensions      [0 1 -1 0 0 0 0];
+
+// 初始条件：t=0 时刻全场静止
+internalField   uniform (0 0 0);
+
+// 边界条件：patch 名必须与 blockMeshDict 中 boundary 里定义的一致
+boundaryField
+{
+    movingWall
+    {
+        type            fixedValue;         // Dirichlet：固定速度
+        value           uniform (1 0 0);    // 顶盖以 1 m/s 沿 +x 方向运动
+    }
+
+    fixedWalls
+    {
+        type            noSlip;             // 静止无滑移壁面，即 U = (0 0 0)
+    }
+
+    frontAndBack
+    {
+        type            empty;              // 2D 算例：z 方向不求解
+    }
+}
+
+// ************************************************************************* //

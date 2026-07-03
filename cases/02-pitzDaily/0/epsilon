@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      epsilon;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 2 -3 0 0 0 0];   // 湍流耗散率 epsilon，单位 m²/s³
+
+// 入口初值估算：epsilon = Cmu^0.75 * k^1.5 / L
+//   Cmu = 0.09；L ≈ 0.07*特征长度 = 0.07*0.02 m = 0.0014 m
+//   = 0.1643 * 0.375^1.5 / 0.0014 ≈ 27 m²/s³
+internalField   uniform 27;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 27;
+    }
+
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform 27;
+        value           uniform 27;
+    }
+
+    upperWall
+    {
+        type            epsilonWallFunction;   // epsilon 的标准壁面函数
+        value           uniform 27;
+    }
+
+    lowerWall
+    {
+        type            epsilonWallFunction;
+        value           uniform 27;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

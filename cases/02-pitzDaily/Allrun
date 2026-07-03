@@ -1,0 +1,8 @@
+#!/bin/sh
+# 一键运行：网格 → 稳态求解
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}"/bin/tools/RunFunctions
+
+runApplication blockMesh
+runApplication checkMesh        # 养成习惯：求解前先体检网格
+runApplication simpleFoam

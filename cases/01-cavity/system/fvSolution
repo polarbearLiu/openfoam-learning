@@ -1,0 +1,56 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+solvers
+{
+    // 压力泊松方程：对称矩阵 → PCG（预条件共轭梯度）
+    p
+    {
+        solver          PCG;
+        preconditioner  DIC;        // 对称矩阵用 DIC；大网格可换 GAMG 多重网格
+        tolerance       1e-06;      // 绝对残差达到该值即认为收敛
+        relTol          0.05;       // 相对残差：本次迭代内残差降到初值 5% 即可
+    }
+
+    // PISO 最后一次压力修正：要求更严（relTol=0），保证时间步结束时压力足够准
+    pFinal
+    {
+        $p;                         // 继承上面 p 的全部设置
+        relTol          0;
+    }
+
+    // 动量方程：非对称矩阵 → smoothSolver（对称高斯-赛德尔光顺）
+    U
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-05;
+        relTol          0;
+    }
+}
+
+// PISO 算法参数（icoFoam 使用 PISO 压力-速度耦合）
+PISO
+{
+    nCorrectors     2;              // 每个时间步的压力修正次数（一般 2~3）
+    nNonOrthogonalCorrectors 0;     // 网格正交（blockMesh 方形网格）→ 无需修正
+
+    // 封闭腔体压力无定解（只有梯度有意义），需锚定一个参考点
+    pRefCell        0;              // 参考单元编号
+    pRefValue       0;              // 该单元压力值
+}
+
+// ************************************************************************* //

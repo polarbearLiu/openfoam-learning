@@ -1,0 +1,6 @@
+#!/bin/sh
+# 清理脚本：删除网格、时间目录和日志，恢复到初始状态
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}"/bin/tools/CleanFunctions
+
+cleanCase      # 删除 constant/polyMesh、所有时间目录（0 除外）、log.*、postProcessing 等

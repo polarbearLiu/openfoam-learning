@@ -1,0 +1,20 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      turbulenceProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+simulationType  RAS;            // 雷诺平均（RANS）；其他选项：laminar / LES
+
+RAS
+{
+    RASModel        kEpsilon;   // 标准 k-epsilon；工程绕流可换 kOmegaSST
+    turbulence      on;
+    printCoeffs     on;         // 启动时打印模型系数，便于核对
+}
+
+// ************************************************************************* //

@@ -1,0 +1,42 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     icoFoam;        // 标注用；实际以命令行执行的求解器为准
+
+startFrom       startTime;      // 从 startTime 开始；续算改为 latestTime
+startTime       0;
+
+stopAt          endTime;
+endTime         0.5;            // 物理时间 0.5 s，足够达到稳态
+
+// 时间步长的选取：Courant 数 Co = U*deltaT/deltaX < 1
+// 这里 U=1 m/s, deltaX = 0.1/20 = 0.005 m → deltaT ≤ 0.005 s
+deltaT          0.005;
+
+writeControl    timeStep;       // 按步数触发写出
+writeInterval   20;             // 每 20 步（0.1 s）写一次结果目录
+
+purgeWrite      0;              // 0 = 保留全部时间目录
+writeFormat     ascii;          // 结果文本格式（大算例可用 binary 省空间）
+writePrecision  6;
+writeCompression off;
+
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable true;         // 计算中修改字典可即时生效（如提前改 endTime）
+
+// ************************************************************************* //

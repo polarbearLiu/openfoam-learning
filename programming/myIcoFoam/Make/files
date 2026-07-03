@@ -1,0 +1,5 @@
+/* 要编译的源文件列表 */
+myIcoFoam.C
+
+/* 可执行文件输出位置：FOAM_USER_APPBIN = 用户应用目录（不污染系统安装） */
+EXE = $(FOAM_USER_APPBIN)/myIcoFoam

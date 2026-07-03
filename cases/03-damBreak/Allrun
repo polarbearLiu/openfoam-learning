@@ -1,0 +1,13 @@
+#!/bin/sh
+# 一键运行：网格 → 初始场 → 两相求解
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}"/bin/tools/RunFunctions
+
+runApplication blockMesh
+
+# setFields 会就地改写 0/ 中的 alpha.water，
+# 因此用 0.orig 保存干净模板，每次运行前重新拷贝
+restore0Dir                     # 等价于 rm -rf 0 && cp -r 0.orig 0
+
+runApplication setFields        # 按 setFieldsDict 放置初始水柱
+runApplication interFoam

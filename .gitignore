@@ -1,0 +1,15 @@
+# OpenFOAM 运行产物：不入库
+# 结果时间目录（保留 0 与 0.orig 初始场模板）
+cases/*/[0-9]*.[0-9]*/
+cases/*/[1-9]*/
+cases/*/constant/polyMesh/
+log.*
+postProcessing/
+processor*/
+*.foam
+dynamicCode/
+
+# 编译产物
+Make/linux*/
+lnInclude/
+*.dep

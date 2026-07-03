@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p_rgh;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// p_rgh = p - rho*g*h：扣除静水压的"动压"。
+// 好处：静止水体中 p_rgh 均匀为 0，边界条件容易给，数值上也更稳
+dimensions      [1 -1 -2 0 0 0 0];   // 注意：interFoam 是变密度求解器，压力单位是 Pa
+
+internalField   uniform 0;
+
+boundaryField
+{
+    leftWall
+    {
+        type            fixedFluxPressure;   // 壁面标准：压力梯度与通量一致（优于 zeroGradient）
+        value           uniform 0;
+    }
+
+    rightWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+
+    lowerWall
+    {
+        type            fixedFluxPressure;
+        value           uniform 0;
+    }
+
+    atmosphere
+    {
+        type            totalPressure;       // 顶部大气：总压为 0（表压）
+        p0              uniform 0;
+    }
+
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

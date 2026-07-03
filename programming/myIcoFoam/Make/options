@@ -1,0 +1,9 @@
+/* 头文件搜索路径（-I）：本求解器只依赖有限体积库和网格工具库 */
+EXE_INC = \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude
+
+/* 链接库（-l） */
+EXE_LIBS = \
+    -lfiniteVolume \
+    -lmeshTools

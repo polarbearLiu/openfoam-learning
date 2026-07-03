@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     simpleFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         1000;           // 稳态求解：这里的"时间"实为迭代步数
+deltaT          1;              // 稳态求解固定为 1（一步 = 一次 SIMPLE 迭代）
+
+writeControl    timeStep;
+writeInterval   100;            // 每 100 次迭代写一次中间结果
+purgeWrite      2;              // 只保留最近 2 个结果目录，节省磁盘
+
+writeFormat     ascii;
+writePrecision  6;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    // 运行时监测台阶后回流区内一点的速度，收敛后应趋于定值
+    probes
+    {
+        type            probes;
+        libs            (sampling);
+        writeControl    timeStep;
+        writeInterval   10;
+        fields          (U p);
+        probeLocations  ((0.02 0.01 0.005));   // 台阶后方回流区内
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      setFieldsDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// setFields 工具：按几何区域改写场的初值（运行 `setFields` 命令生效）
+
+defaultFieldValues          // 先把全场设为空气
+(
+    volScalarFieldValue alpha.water 0
+);
+
+regions                     // 再把水柱区域设为水
+(
+    boxToCell               // 用长方体选取单元
+    {
+        box (0 0 -1) (0.15 0.3 1);      // 左下角水柱：宽 0.15 m，高 0.3 m
+        fieldValues
+        (
+            volScalarFieldValue alpha.water 1
+        );
+    }
+);
+
+// ************************************************************************* //

@@ -1,0 +1,42 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;   // 压力是标量场
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// 注意：不可压缩求解器中的 p 实际是 p/rho（运动学压力），单位 m²/s²
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+// 封闭腔体没有压力出口，所有壁面均取零法向梯度；
+// 压力水平不定（只有梯度有物理意义），由 fvSolution 中 pRefCell/pRefValue 锚定
+boundaryField
+{
+    movingWall
+    {
+        type            zeroGradient;   // Neumann：dp/dn = 0（壁面标准做法）
+    }
+
+    fixedWalls
+    {
+        type            zeroGradient;
+    }
+
+    frontAndBack
+    {
+        type            empty;          // 2D
+    }
+}
+
+// ************************************************************************* //

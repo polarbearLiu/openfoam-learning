@@ -1,0 +1,37 @@
+/*--------------------------------*- C++ -*----------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     interFoam;
+
+startFrom       startTime;
+startTime       0;
+
+stopAt          endTime;
+endTime         1;              // 1 秒足够看到冲击右壁与翻卷
+
+deltaT          0.001;          // 初始时间步；下面开启自适应后会自动调整
+
+writeControl    adjustableRunTime;  // 微调时间步以精确落在写出时刻
+writeInterval   0.02;               // 每 0.02 s 写一帧（共 50 帧，适合做动画）
+
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  6;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable yes;
+
+// —— 自适应时间步（两相流几乎必开）——
+adjustTimeStep  yes;
+maxCo           1;              // 全场最大 Courant 数上限
+maxAlphaCo      1;              // 界面附近的 Courant 数上限（更关键）
+maxDeltaT       1;              // 时间步上限
+
+// ************************************************************************* //
